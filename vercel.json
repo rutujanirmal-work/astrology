@@ -1,0 +1,4 @@
+{
+  "redirects": [{ "source": "/", "destination": "/v1", "permanent": false }],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
