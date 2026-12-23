@@ -1,54 +1,56 @@
 import { useState } from 'react'
 import { SECTION_IDS, SITE, whatsappLink } from '../../common/constants/siteInfo'
-import { FAQS } from '../constants/faqContent'
+import { CONSULT_PHOTOS, FAQS } from '../constants/faqContent'
 import { SHELL } from '../constants/layout'
 
-// Six tall panels in a row. The chosen one widens, turns to gold and shows
-// its answer. On phones the panels are stacked and open downwards.
+// Four consulting photos cut around the logo, beside the questions. Each
+// question has a small Moon: a thin crescent when closed, full when open.
 function Faq() {
   const [open, setOpen] = useState(0)
 
   return (
     <section id={SECTION_IDS.faq} data-nav="night" className="faq relative overflow-hidden lg:h-svh lg:max-h-[940px] lg:min-h-[590px]">
-      <div className={`${SHELL} flex h-full flex-col pb-14 pt-[6.5rem] lg:pb-[min(3rem,5svh)] lg:pt-[calc(4.5rem+min(2.75rem,4.4svh))]`}>
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <h2 className="font-display text-[2.7rem] leading-[1.05] lg:text-[clamp(2.6rem,min(4.2vw,8.4svh),4.8rem)]">Before you book</h2>
+      <div className={`${SHELL} grid h-full gap-9 pb-14 pt-[6.5rem] lg:grid-cols-[46fr_54fr] lg:grid-rows-[min(100%,max(45vw,36rem))] lg:content-center lg:gap-[4.5%] lg:pb-[min(3rem,4.4svh)] lg:pt-[calc(4.5rem+min(3rem,4.4svh))]`}>
+        <div className="relative grid aspect-[6/5] grid-cols-2 grid-rows-2 gap-2 lg:aspect-auto lg:min-h-0 lg:gap-2.5">
+          {CONSULT_PHOTOS.map(({ id, alt, src }) => (
+            <div key={id} className="consult relative min-h-0 overflow-hidden">
+              <img src={src} alt={alt} width="720" height="720" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[50%_30%]" />
+            </div>
+          ))}
+          <img src="/favicon.svg" alt="" width="96" height="96" className="consult-seal absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
+        </div>
+
+        <div className="flex min-h-0 min-w-0 flex-col">
+          <h2 className="font-display text-[2.4rem] leading-[1.06] lg:text-[clamp(2.3rem,3.3vw,3.5rem)]">Before you book</h2>
+
+          <ul className="mt-3 lg:mt-[min(1.4rem,1.6svh)]">
+            {FAQS.map(({ q, a }, i) => {
+              const on = i === open
+              return (
+                <li key={q} className={`ask ${on ? 'is-open' : ''}`}>
+                  <h3>
+                    <button type="button" id={`faq-q${i}`} aria-expanded={on} aria-controls={`faq-a${i}`} onClick={() => setOpen(on ? -1 : i)} className="flex min-h-[3.6rem] w-full cursor-pointer items-center gap-4 py-2 text-left font-display text-[1.3rem] leading-[1.2] lg:min-h-[clamp(2.8rem,6.9svh,4.2rem)] lg:py-0 lg:text-[clamp(1.2rem,min(1.62vw,3.6svh),1.8rem)]">
+                      <span aria-hidden="true" className="ask-moon" />
+                      {q}
+                    </button>
+                  </h3>
+                  <div id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`} inert={!on} className="ask-a">
+                    <p className="text-pretty pl-[2.75rem] text-[1.12rem] leading-normal lg:text-[clamp(1.08rem,min(1.3vw,2.9svh),1.4rem)]"><span className="block pb-4 lg:pb-[min(1.2rem,2svh)]">{a}</span></p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+
           <a
             href={whatsappLink(`Namaste ${SITE.name}, I have a question before I book: `)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center text-[1.12rem] font-semibold underline decoration-gold-500 decoration-2 underline-offset-[6px] hover:text-gold-300"
+            className="mt-4 inline-flex min-h-11 items-center self-start text-[1.15rem] font-semibold underline decoration-gold-500 decoration-2 underline-offset-[6px] hover:text-gold-300 lg:mt-auto"
           >
-            Ask something else
+            Ask something else on WhatsApp
           </a>
         </div>
-
-        <ul className="mt-5 flex flex-col gap-2.5 lg:mt-[min(2rem,3.2svh)] lg:min-h-0 lg:flex-1 lg:flex-row lg:gap-3">
-          {FAQS.map(({ q, a }, i) => {
-            const on = i === open
-            return (
-              <li key={q} className={`panel relative overflow-hidden rounded-[1.4rem] ${on ? 'is-open foil' : ''}`}>
-                <h3 className="lg:h-full">
-                  <button
-                    type="button"
-                    id={`faq-q${i}`}
-                    aria-expanded={on}
-                    aria-controls={`faq-a${i}`}
-                    onClick={() => setOpen(i)}
-                    className={`panel-q flex w-full items-center justify-between gap-4 px-5 text-left leading-snug lg:h-full lg:flex-col-reverse lg:items-start lg:px-[1.1vw] lg:py-[min(1.5rem,2.8svh)] ${on ? 'pt-5 font-display text-[1.75rem] font-normal !leading-[1.12] cursor-default lg:opacity-0' : 'min-h-[3.75rem] cursor-pointer py-3 text-[1.18rem] font-semibold lg:text-[clamp(1.05rem,min(1.32vw,2.9svh),1.45rem)]'}`}
-                  >
-                    {q}
-                    {!on && <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 shrink-0 fill-none stroke-gold-300 stroke-2 lg:w-7"><path d="M12 4v16M4 12h16" /></svg>}
-                  </button>
-                </h3>
-                <div id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`} hidden={!on} className="panel-a px-5 pb-6 pt-3 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:flex-col lg:justify-between lg:gap-4 lg:px-[2vw] lg:py-[min(2.5rem,4.6svh)]">
-                  <p aria-hidden="true" className="hidden text-balance font-display text-[clamp(2.3rem,min(3.9vw,8.4svh),4.8rem)] leading-[1.03] lg:block">{q}</p>
-                  <p className="text-pretty text-[1.15rem] font-medium leading-normal lg:text-[clamp(1.2rem,min(1.65vw,3.5svh),1.85rem)] lg:leading-[1.4]">{a}</p>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
       </div>
     </section>
   )

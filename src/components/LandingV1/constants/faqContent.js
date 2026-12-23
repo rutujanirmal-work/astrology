@@ -1,3 +1,13 @@
+// The four photos beside the questions, cut by scripts/optimize-consult.py
+const files = import.meta.glob('../../../assets/consult/*.webp', { eager: true, import: 'default' })
+const photo = (id, alt) => ({ id, alt, src: files[`../../../assets/consult/${id}.webp`] })
+export const CONSULT_PHOTOS = [
+  photo('couple', 'An astrologer explains a kundli to a couple'),
+  photo('phone', 'An astrologer talks to a client on the phone'),
+  photo('family', 'An astrologer talks with a mother and her son'),
+  photo('desk', 'A client asks an astrologer about her work'),
+]
+
 // What people want to know before they book. These cover the service only,
 // never someone's own problem: that belongs to the call.
 // Demo content: confirm the promises about fees and privacy with the client.

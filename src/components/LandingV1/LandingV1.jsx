@@ -44,10 +44,10 @@ function LandingV1() {
         <LazySection id={SECTION_IDS.call} margin="400px 0px" space="call min-h-[1441px] lg:h-svh lg:max-h-[940px] lg:min-h-[590px]">
           <CallSteps />
         </LazySection>
-        <LazySection id={SECTION_IDS.book} margin="400px 0px" space="booking min-h-[75.6rem] lg:h-svh lg:max-h-[940px] lg:min-h-[590px]">
+        <LazySection id={SECTION_IDS.book} margin="400px 0px" space="booking min-h-[80.4rem] lg:h-svh lg:max-h-[940px] lg:min-h-[590px]">
           <Booking />
         </LazySection>
-        <LazySection id={SECTION_IDS.faq} margin="400px 0px" space="faq min-h-[57.5rem] lg:h-svh lg:max-h-[940px] lg:min-h-[590px]">
+        <LazySection id={SECTION_IDS.faq} margin="400px 0px" space="faq min-h-[69rem] lg:h-svh lg:max-h-[940px] lg:min-h-[590px]">
           <Faq />
         </LazySection>
       </main>

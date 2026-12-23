@@ -125,47 +125,59 @@ select.dark-list { appearance: none; }
   .dark-list option::checkmark { display: none; }
 }
 
-/* Booking: a plain form beside the photo of the team or the chosen expert */
-.booking { background: linear-gradient(100deg, #0a3f4b 0%, #06303b 45%, #031a23 100%); color: var(--color-ivory-50); }
-.booking-photo { mask: linear-gradient(180deg, #000 72%, transparent); animation: photo-in 0.6s ease-out; }
-@keyframes photo-in { from { opacity: 0; } }
-/* Fields are open: only a line below, which turns gold when in use */
-.field { display: block; width: 100%; height: 2.9rem; border: 0; border-bottom: 1.5px solid rgb(253 246 230 / 0.45); border-radius: 0; background: transparent; padding: 0; color: var(--color-ivory-50); font-size: 1.25rem; font-weight: 500; color-scheme: dark; transition: border-color 0.25s, box-shadow 0.25s; }
-.field:hover { border-color: var(--color-ivory-50); }
-.field:focus { outline: none; border-color: var(--color-gold-300); box-shadow: 0 1.5px 0 var(--color-gold-300); }
-.field[aria-invalid='true'] { border-color: var(--color-gold-500); }
-.field:autofill { -webkit-text-fill-color: var(--color-ivory-50); caret-color: var(--color-ivory-50); transition: background-color 99999s; }
-input[type='date'].field { cursor: pointer; }
-.field.is-covered::-webkit-datetime-edit { opacity: 0; }
+/* Booking: an appointment pass. Two round cuts and a dotted line mark where
+   the gold stub begins: below on phones, at the right on desktop. */
+.booking { background: linear-gradient(180deg, #0f5a67 0%, #0a3f4b 45%, #031a23 100%); color: var(--color-ivory-50); }
+.pass { --stub: 22rem; --cut: 0.9rem; overflow: hidden; border-radius: 1.6rem; mask: radial-gradient(circle var(--cut) at 0 calc(100% - var(--stub)), transparent 97%, #000), radial-gradient(circle var(--cut) at 100% calc(100% - var(--stub)), transparent 97%, #000); mask-composite: intersect; }
+.pass-stub { height: var(--stub); border-top: 3px dotted var(--color-night-900); }
+/* Open fields: only a line below, darker when in use */
+.field { display: block; width: 100%; height: 2.9rem; border: 0; border-bottom: 2px solid rgb(3 21 29 / 0.35); border-radius: 0; background: transparent; padding: 0; color: var(--color-night-950); font-size: 1.35rem; font-weight: 600; transition: border-color 0.25s; }
+.field:is(:hover, :focus) { border-color: var(--color-night-950); }
+.field:focus { outline: none; box-shadow: 0 1px 0 var(--color-night-950); }
+.field[aria-invalid='true'] { border-color: var(--color-ruby-700); }
+.field:autofill { -webkit-text-fill-color: var(--color-night-950); transition: background-color 99999s; }
+input[type='date'].field { cursor: pointer; color-scheme: light; }
 .field.is-covered { color: transparent; }
-select.field { cursor: pointer; padding-right: 2rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4d58d' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 0.1rem center / 1.25rem; }
-select.field.is-empty { color: var(--color-mist-200); }
+.field.is-covered::-webkit-datetime-edit { opacity: 0; }
+.field-words { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; font-size: 1.35rem; font-weight: 600; pointer-events: none; }
+select.field { cursor: pointer; padding-right: 2rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f4f5b' stroke-width='2.2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 0.1rem center / 1.25rem; }
+select.field.is-empty, .field-words.is-empty { color: #47656b; font-weight: 500; }
 @supports (appearance: base-select) {
   select.field { align-items: center; padding-top: 0.35rem; }
 }
+.time-choice { display: grid; min-height: 2.75rem; cursor: pointer; place-items: center; border-radius: 0.7rem; background: rgb(15 79 91 / 0.12); font-size: 1.12rem; font-weight: 600; transition: background-color 0.25s, color 0.25s; }
+.time-choice:hover { background: rgb(15 79 91 / 0.22); }
+.time-choice:has(:checked) { background: var(--color-night-700); color: var(--color-ivory-50); }
+.time-choice:has(:focus-visible) { outline: 2px solid var(--color-night-950); outline-offset: 2px; }
 @media (width >= 64rem) {
-  .field { height: clamp(2.3rem, 5.6svh, 3.2rem); }
-  .booking-photo { mask: linear-gradient(90deg, transparent 18%, #000 50%); }
-  .booking-photo.is-team { mask: linear-gradient(90deg, transparent 8%, #000 30%), linear-gradient(180deg, transparent, #000 20%); mask-composite: intersect; }
+  .pass { --stub: 30%; --cut: 1.1rem; grid-template-columns: 1fr var(--stub); mask: radial-gradient(circle var(--cut) at calc(100% - var(--stub)) 0, transparent 97%, #000), radial-gradient(circle var(--cut) at calc(100% - var(--stub)) 100%, transparent 97%, #000); mask-composite: intersect; }
+  .pass-stub { height: auto; border-top: 0; border-left: 3px dotted var(--color-night-900); }
+  .field { height: clamp(2.5rem, 6svh, 3.4rem); }
+  .time-choice { font-size: clamp(0.98rem, 1.25vw, 1.25rem); }
+  .field, .field-words { font-size: clamp(1.25rem, 1.5vw, 1.6rem); }
 }
 
-/* Questions: a row of tall blue panels; the open one is wide and gold */
+/* Questions: photos cut round the logo, and a Moon that fills when opened */
 .faq { background: linear-gradient(180deg, #031a23 0%, #062f3b 100%); color: var(--color-ivory-50); }
-.panel:not(.is-open) { background: linear-gradient(180deg, #125f6b 0%, #0a3d49 100%); transition: background-color 0.3s; }
-.panel:not(.is-open):hover { background: linear-gradient(180deg, #187683 0%, #0d4c5a 100%); }
-.panel-a { animation: answer-in 0.4s 0.12s ease-out both; }
-@keyframes answer-in { from { opacity: 0; } }
+.consult { --hole: 2.9rem; border-radius: 1.4rem; background: linear-gradient(160deg, #187683, #0a3d49); mask: radial-gradient(circle var(--hole) at var(--at), transparent 98%, #000); }
+.consult:nth-child(1) { --at: calc(100% + 0.25rem) calc(100% + 0.25rem); }
+.consult:nth-child(2) { --at: -0.25rem calc(100% + 0.25rem); }
+.consult:nth-child(3) { --at: calc(100% + 0.25rem) -0.25rem; }
+.consult:nth-child(4) { --at: -0.25rem -0.25rem; }
+.consult-seal { width: 4.5rem; height: 4.5rem; }
+.ask { border-bottom: 1px solid rgb(253 246 230 / 0.2); }
+.ask:last-child { border-bottom: 0; }
+.ask button { transition: color 0.3s; }
+.ask button:hover, .ask.is-open button { color: var(--color-gold-300); }
+.ask-moon { width: 1.75rem; height: 1.75rem; flex-shrink: 0; border-radius: 50%; background: #0d4654; box-shadow: inset -0.34rem -0.12rem 0 0 var(--color-gold-300); transition: box-shadow 0.45s ease-out; }
+.ask button:hover .ask-moon { box-shadow: inset -0.8rem -0.2rem 0 0 var(--color-gold-300); }
+.ask.is-open .ask-moon { box-shadow: inset -1.75rem -0.4rem 0 0 var(--color-gold-300), 0 0 1.1rem rgb(244 213 141 / 0.45); }
+.ask-a { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.22, 0.8, 0.2, 1), opacity 0.3s, visibility 0.45s; }
+.ask-a > p { min-height: 0; overflow: hidden; }
+.ask.is-open .ask-a { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
 @media (width >= 64rem) {
-  /* The open text has its final width from the start, so no line jumps
-     while the panel grows */
-  .faq { --open: 36cqw; }
-  .faq ul { container-type: inline-size; }
-  .panel { flex: 1 1 0; transition: flex-basis 0.55s cubic-bezier(0.22, 0.8, 0.2, 1), flex-grow 0.55s cubic-bezier(0.22, 0.8, 0.2, 1); }
-  .panel.is-open { flex: 0 0 var(--open); }
-  .panel-a { width: var(--open); }
-}
-@media (width >= 80rem) {
-  .faq { --open: 42cqw; }
+  .consult { --hole: 4.1rem; }
+  .consult-seal { width: 6.4rem; height: 6.4rem; }
 }
 
 /* Footer: the night the Moon stands in */
@@ -175,7 +187,6 @@ select.field.is-empty { color: var(--color-mist-200); }
   .fly, .portrait, .team-photo { transition: none; }
   .dome, .moon-label { animation: none; }
   .wheel-turn, .sector { transition: none; }
-  .wheel-centre, .reading, .booking-photo { animation: none; }
-  .panel { transition: none; }
-  .panel-a { animation: none; }
+  .wheel-centre, .reading { animation: none; }
+  .ask-moon, .ask-a { transition: none; }
 }
